@@ -2,8 +2,8 @@ import type { ExternalUrlObject } from "./ExternalUrlObject";
 import type { FollowersObject } from "./FollowersObject";
 
 export type PlaylistUserObject = {
-    external_urls?: {};
-    followers?: {};
+    external_urls?: ExternalUrlObject;
+    followers?: FollowersObject;
     href?: string;
     id?: string;
     type?: string;

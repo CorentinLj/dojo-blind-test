@@ -1,4 +1,3 @@
 import type { ShowBase } from "./ShowBase";
-import type { PagingSimplifiedEpisodeObject } from "./PagingSimplifiedEpisodeObject";
 
-export type ShowObject = {};
+export type ShowObject = ShowBase;

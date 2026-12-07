@@ -59,7 +59,9 @@ function getGeneratedType(typeSchema, imports) {
   if (typeSchema.allOf) {
     // Problème dont je me suis rendu compte en faisant le fichier des tableaux
     for (const schema of typeSchema.allOf) {
-      getGeneratedType(schema, imports);
+      if (schema.$ref) {
+        return getGeneratedType(schema, imports);
+      }
     }
   
     return "{}";

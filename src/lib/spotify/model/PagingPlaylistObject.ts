@@ -1,4 +1,3 @@
 import type { PagingObject } from "./PagingObject";
-import type { SimplifiedPlaylistObject } from "./SimplifiedPlaylistObject";
 
-export type PagingPlaylistObject = {};
+export type PagingPlaylistObject = PagingObject;

@@ -1,3 +1,3 @@
 import type { PlaylistUserObject } from "./PlaylistUserObject";
 
-export type PlaylistOwnerObject = {};
+export type PlaylistOwnerObject = PlaylistUserObject;

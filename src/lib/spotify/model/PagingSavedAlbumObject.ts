@@ -1,4 +1,3 @@
 import type { PagingObject } from "./PagingObject";
-import type { SavedAlbumObject } from "./SavedAlbumObject";
 
-export type PagingSavedAlbumObject = {};
+export type PagingSavedAlbumObject = PagingObject;

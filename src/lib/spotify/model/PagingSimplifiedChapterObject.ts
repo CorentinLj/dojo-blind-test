@@ -1,4 +1,3 @@
 import type { PagingObject } from "./PagingObject";
-import type { SimplifiedChapterObject } from "./SimplifiedChapterObject";
 
-export type PagingSimplifiedChapterObject = {};
+export type PagingSimplifiedChapterObject = PagingObject;
