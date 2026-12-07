@@ -1,13 +1,19 @@
+import type { ExternalUrlObject } from "./ExternalUrlObject";
+import type { FollowersObject } from "./FollowersObject";
+import type { ImageObject } from "./ImageObject";
+import type { PlaylistOwnerObject } from "./PlaylistOwnerObject";
+import type { PagingPlaylistTrackObject } from "./PagingPlaylistTrackObject";
+
 export type PlaylistObject = {
     collaborative?: boolean;
     description?: string;
-    external_urls?: ;
-    followers?: ;
+    external_urls?: {};
+    followers?: {};
     href?: string;
     id?: string;
-    images?: {};
+    images?: ImageObject[];
     name?: string;
-    owner?: ;
+    owner?: {};
     public?: boolean;
     snapshot_id?: string;
     tracks?: {};

@@ -1,1 +1,4 @@
-export type AudiobookObject = ;
+import type { AudiobookBase } from "./AudiobookBase";
+import type { PagingSimplifiedChapterObject } from "./PagingSimplifiedChapterObject";
+
+export type AudiobookObject = {};

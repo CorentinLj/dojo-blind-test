@@ -1,19 +1,25 @@
+import type { AuthorObject } from "./AuthorObject";
+import type { CopyrightObject } from "./CopyrightObject";
+import type { ExternalUrlObject } from "./ExternalUrlObject";
+import type { ImageObject } from "./ImageObject";
+import type { NarratorObject } from "./NarratorObject";
+
 export type AudiobookBase = {
-    authors: {};
-    available_markets: {};
-    copyrights: {};
+    authors: AuthorObject[];
+    available_markets: string[];
+    copyrights: CopyrightObject[];
     description: string;
     html_description: string;
     edition?: string;
     explicit: boolean;
-    external_urls: ;
+    external_urls: {};
     href: string;
     id: string;
-    images: {};
-    languages: {};
+    images: ImageObject[];
+    languages: string[];
     media_type: string;
     name: string;
-    narrators: {};
+    narrators: NarratorObject[];
     publisher: string;
     type: string;
     uri: string;

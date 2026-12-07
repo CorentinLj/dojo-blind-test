@@ -1,1 +1,3 @@
-export type SimplifiedAudiobookObject = ;
+import type { AudiobookBase } from "./AudiobookBase";
+
+export type SimplifiedAudiobookObject = {};

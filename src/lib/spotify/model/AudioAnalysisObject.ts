@@ -3,6 +3,9 @@ import type { Tempo } from "./Tempo";
 import type { TimeSignature } from "./TimeSignature";
 import type { Key } from "./Key";
 import type { Mode } from "./Mode";
+import type { TimeIntervalObject } from "./TimeIntervalObject";
+import type { SectionObject } from "./SectionObject";
+import type { SegmentObject } from "./SegmentObject";
 
 export type AudioAnalysisObject = {
     meta?: {
@@ -42,9 +45,9 @@ export type AudioAnalysisObject = {
     rhythmstring?: string;
     rhythm_version?: number;
 };
-    bars?: {};
-    beats?: {};
-    sections?: {};
-    segments?: {};
-    tatums?: {};
+    bars?: TimeIntervalObject[];
+    beats?: TimeIntervalObject[];
+    sections?: SectionObject[];
+    segments?: SegmentObject[];
+    tatums?: TimeIntervalObject[];
 };

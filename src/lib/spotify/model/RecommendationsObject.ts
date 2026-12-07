@@ -1,4 +1,7 @@
+import type { RecommendationSeedObject } from "./RecommendationSeedObject";
+import type { TrackObject } from "./TrackObject";
+
 export type RecommendationsObject = {
-    seeds: {};
-    tracks: {};
+    seeds: RecommendationSeedObject[];
+    tracks: TrackObject[];
 };

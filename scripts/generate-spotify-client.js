@@ -56,6 +56,15 @@ function getGeneratedType(typeSchema, imports) {
     return componentName;
   }
 
+  if (typeSchema.allOf) {
+    // Problème dont je me suis rendu compte en faisant le fichier des tableaux
+    for (const schema of typeSchema.allOf) {
+      getGeneratedType(schema, imports);
+    }
+  
+    return "{}";
+  }
+
   const schemaType = typeSchema.type;
 
   // TO DO: Generate typescript code from schema
@@ -65,6 +74,8 @@ function getGeneratedType(typeSchema, imports) {
     case "string": return "string";
     case "boolean": return "boolean";
     case "array":
+      let elementType = getGeneratedType(typeSchema.items, imports);
+      return `${elementType}[]`
     case "object":
       if (!typeSchema.properties) {
         return "{}"

@@ -1,15 +1,20 @@
+import type { SimplifiedArtistObject } from "./SimplifiedArtistObject";
+import type { ExternalUrlObject } from "./ExternalUrlObject";
+import type { LinkedTrackObject } from "./LinkedTrackObject";
+import type { TrackRestrictionObject } from "./TrackRestrictionObject";
+
 export type SimplifiedTrackObject = {
-    artists?: {};
-    available_markets?: {};
+    artists?: SimplifiedArtistObject[];
+    available_markets?: string[];
     disc_number?: number;
     duration_ms?: number;
     explicit?: boolean;
-    external_urls?: ;
+    external_urls?: {};
     href?: string;
     id?: string;
     is_playable?: boolean;
-    linked_from?: ;
-    restrictions?: ;
+    linked_from?: {};
+    restrictions?: {};
     name?: string;
     preview_url?: string;
     track_number?: number;

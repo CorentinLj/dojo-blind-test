@@ -1,1 +1,3 @@
-export type SimplifiedShowObject = ;
+import type { ShowBase } from "./ShowBase";
+
+export type SimplifiedShowObject = {};

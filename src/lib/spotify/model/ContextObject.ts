@@ -1,6 +1,8 @@
+import type { ExternalUrlObject } from "./ExternalUrlObject";
+
 export type ContextObject = {
     type?: string;
     href?: string;
-    external_urls?: ;
+    external_urls?: {};
     uri?: string;
 };

@@ -1,12 +1,16 @@
+import type { DeviceObject } from "./DeviceObject";
+import type { ContextObject } from "./ContextObject";
+import type { DisallowsObject } from "./DisallowsObject";
+
 export type CurrentlyPlayingContextObject = {
-    device?: ;
+    device?: {};
     repeat_state?: string;
     shuffle_state?: boolean;
-    context?: ;
+    context?: {};
     timestamp?: number;
     progress_ms?: number;
     is_playing?: boolean;
     item?: ;
     currently_playing_type?: string;
-    actions?: ;
+    actions?: {};
 };
