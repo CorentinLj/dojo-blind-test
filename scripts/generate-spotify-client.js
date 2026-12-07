@@ -57,7 +57,6 @@ function getGeneratedType(typeSchema, imports) {
   }
 
   if (typeSchema.allOf) {
-    // Problème dont je me suis rendu compte en faisant le fichier des tableaux
     for (const schema of typeSchema.allOf) {
       if (schema.$ref) {
         return getGeneratedType(schema, imports);
@@ -66,6 +65,15 @@ function getGeneratedType(typeSchema, imports) {
   
     return "{}";
   }
+
+  if (typeSchema.oneOf) {
+    const types = typeSchema.oneOf.map(schema =>
+      getGeneratedType(schema, imports)
+    );
+  
+    return `(${types.join(" | ")})`;
+  }
+
 
   const schemaType = typeSchema.type;
 
