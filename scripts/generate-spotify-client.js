@@ -29,12 +29,33 @@ function generateType(typeName, typeSchema) {
 }
 
 function getGeneratedCode(typeName, typeSchema) {
-  const generatedType = getGeneratedType(typeSchema);
+  const imports = new Set();
 
-  return `export type ${typeName} = ${generatedType};`;
+  const generatedType = getGeneratedType(typeSchema, imports);
+
+  const importCode = [...imports]
+    .map(importName => `import type { ${importName} } from "./${importName}";`)
+    .join("\n");
+
+  let printedText = "";
+
+  if (importCode) {
+    printedText += importCode;
+    printedText += '\n\n';
+  }
+
+  return printedText + `export type ${typeName} = ${generatedType};`;
 }
 
-function getGeneratedType(typeSchema) {
+function getGeneratedType(typeSchema, imports) {
+  if (typeSchema.$ref) {
+    const componentName = typeSchema.$ref.split("/").pop();
+
+    imports.add(componentName);
+
+    return componentName;
+  }
+
   const schemaType = typeSchema.type;
 
   // TO DO: Generate typescript code from schema
@@ -52,7 +73,7 @@ function getGeneratedType(typeSchema) {
       let properties = "{\n"
 
       for (const [name, value] of Object.entries(typeSchema.properties)) {
-        let propertyType = getGeneratedType(value);
+        let propertyType = getGeneratedType(value, imports);
 
         if (!typeSchema.required || !typeSchema.required.includes(name)) {
           properties += `    ${name}?: ${propertyType};\n`;

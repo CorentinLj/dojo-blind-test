@@ -1,4 +1,6 @@
+import type { PagingPlaylistObject } from "./PagingPlaylistObject";
+
 export type PagingFeaturedPlaylistObject = {
     message?: string;
-    playlists?: ;
+    playlists?: PagingPlaylistObject;
 };
