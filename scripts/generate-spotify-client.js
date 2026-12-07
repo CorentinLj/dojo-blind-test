@@ -39,12 +39,27 @@ function getGeneratedType(typeSchema) {
 
   // TO DO: Generate typescript code from schema
   switch (schemaType) {
-    case "number":
-    case "integer":
-    case "string":
-    case "boolean":
+    case "number": return "number";
+    case "integer": return "number";
+    case "string": return "string";
+    case "boolean": return "boolean";
     case "array":
     case "object":
+      if (!typeSchema.properties) {
+        return "{}"
+      }
+
+      let properties = "{\n"
+
+      for (const [name, value] of Object.entries(typeSchema.properties)) {
+        let propertyType = getGeneratedType(value);
+
+        properties += `    ${name}: ${propertyType}\n`;
+      }
+
+      properties += "}";
+
+      return properties;
     default:
       return "";
   }
