@@ -54,7 +54,11 @@ function getGeneratedType(typeSchema) {
       for (const [name, value] of Object.entries(typeSchema.properties)) {
         let propertyType = getGeneratedType(value);
 
-        properties += `    ${name}: ${propertyType}\n`;
+        if (!typeSchema.required || !typeSchema.required.includes(name)) {
+          properties += `    ${name}?: ${propertyType};\n`;
+        } else {
+          properties += `    ${name}: ${propertyType};\n`;
+        }
       }
 
       properties += "}";
