@@ -8,7 +8,7 @@ export type ShowBase = {
     description: string;
     html_description: string;
     explicit: boolean;
-    external_urls: ExternalUrlObject;
+    external_urls: (ExternalUrlObject);
     href: string;
     id: string;
     images: ImageObject[];

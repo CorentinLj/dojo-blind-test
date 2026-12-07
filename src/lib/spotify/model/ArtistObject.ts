@@ -3,8 +3,8 @@ import type { FollowersObject } from "./FollowersObject";
 import type { ImageObject } from "./ImageObject";
 
 export type ArtistObject = {
-    external_urls?: ExternalUrlObject;
-    followers?: FollowersObject;
+    external_urls?: (ExternalUrlObject);
+    followers?: (FollowersObject);
     genres?: string[];
     href?: string;
     id?: string;

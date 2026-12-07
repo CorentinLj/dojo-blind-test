@@ -1,7 +1,7 @@
 import type { ExternalUrlObject } from "./ExternalUrlObject";
 
 export type SimplifiedArtistObject = {
-    external_urls?: ExternalUrlObject;
+    external_urls?: (ExternalUrlObject);
     href?: string;
     id?: string;
     name?: string;

@@ -6,19 +6,19 @@ import type { LinkedTrackObject } from "./LinkedTrackObject";
 import type { TrackRestrictionObject } from "./TrackRestrictionObject";
 
 export type TrackObject = {
-    album?: SimplifiedAlbumObject;
+    album?: (SimplifiedAlbumObject);
     artists?: ArtistObject[];
     available_markets?: string[];
     disc_number?: number;
     duration_ms?: number;
     explicit?: boolean;
-    external_ids?: ExternalIdObject;
-    external_urls?: ExternalUrlObject;
+    external_ids?: (ExternalIdObject);
+    external_urls?: (ExternalUrlObject);
     href?: string;
     id?: string;
     is_playable?: boolean;
-    linked_from?: LinkedTrackObject;
-    restrictions?: TrackRestrictionObject;
+    linked_from?: (LinkedTrackObject);
+    restrictions?: (TrackRestrictionObject);
     name?: string;
     popularity?: number;
     preview_url?: string;

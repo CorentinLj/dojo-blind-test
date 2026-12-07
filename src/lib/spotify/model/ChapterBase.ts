@@ -11,7 +11,7 @@ export type ChapterBase = {
     html_description: string;
     duration_ms: number;
     explicit: boolean;
-    external_urls: ExternalUrlObject;
+    external_urls: (ExternalUrlObject);
     href: string;
     id: string;
     images: ImageObject[];
@@ -20,8 +20,8 @@ export type ChapterBase = {
     name: string;
     release_date: string;
     release_date_precision: string;
-    resume_point: ResumePointObject;
+    resume_point: (ResumePointObject);
     type: string;
     uri: string;
-    restrictions?: ChapterRestrictionObject;
+    restrictions?: (ChapterRestrictionObject);
 };

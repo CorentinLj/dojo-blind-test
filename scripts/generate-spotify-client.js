@@ -57,13 +57,11 @@ function getGeneratedType(typeSchema, imports) {
   }
 
   if (typeSchema.allOf) {
-    for (const schema of typeSchema.allOf) {
-      if (schema.$ref) {
-        return getGeneratedType(schema, imports);
-      }
-    }
+    const types = typeSchema.allOf.map(schema =>
+      getGeneratedType(schema, imports)
+    );
   
-    return "{}";
+    return `(${types.join(" & ")})`;
   }
 
   if (typeSchema.oneOf) {
