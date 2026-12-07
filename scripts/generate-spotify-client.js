@@ -29,22 +29,89 @@ function generateType(typeName, typeSchema) {
 }
 
 function getGeneratedCode(typeName, typeSchema) {
-  const generatedType = getGeneratedType(typeSchema);
+  const imports = new Set();
 
-  return `export type ${typeName} = ${generatedType};`;
+  const generatedType = getGeneratedType(typeSchema, imports);
+
+  const importCode = [...imports]
+    .map(importName => `import type { ${importName} } from "./${importName}";`)
+    .join("\n");
+
+  let printedText = "";
+
+  if (importCode) {
+    printedText += importCode;
+    printedText += '\n\n';
+  }
+
+  return printedText + `export type ${typeName} = ${generatedType};`;
 }
 
-function getGeneratedType(typeSchema) {
+function getGeneratedType(typeSchema, imports) {
+  if (typeSchema.$ref) {
+    const componentName = typeSchema.$ref.split("/").pop();
+
+    imports.add(componentName);
+
+    return componentName;
+  }
+
+  if (typeSchema.allOf) {
+    const types = typeSchema.allOf.map(schema =>
+      getGeneratedType(schema, imports)
+    );
+  
+    return `(${types.join(" & ")})`;
+  }
+
+  if (typeSchema.oneOf) {
+    const types = typeSchema.oneOf.map(schema =>
+      getGeneratedType(schema, imports)
+    );
+    
+    // Utiliser des paranthèses protège au cas-où on a un array
+    // Elles peuvent être inutiles mais ne changent pas le fonctionnement
+    // Pex : currently_playing?: (TrackObject | EpisodeObject);
+    return `(${types.join(" | ")})`;
+  }
+
+  if (typeSchema.enum) {
+    return typeSchema.enum
+      .map(value => JSON.stringify(value))
+      .join(" | ");
+  }
+
   const schemaType = typeSchema.type;
 
   // TO DO: Generate typescript code from schema
   switch (schemaType) {
-    case "number":
-    case "integer":
-    case "string":
-    case "boolean":
+    case "number": return "number";
+    case "integer": return "number";
+    case "string": return "string";
+    case "boolean": return "boolean";
     case "array":
+      let elementType = getGeneratedType(typeSchema.items, imports);
+      return `${elementType}[]`
     case "object":
+      if (!typeSchema.properties) {
+        return "{}"
+      }
+
+      let properties = "{\n"
+
+      for (const [name, value] of Object.entries(typeSchema.properties)) {
+        let propertyType = getGeneratedType(value, imports);
+
+        if (!typeSchema.required || !typeSchema.required.includes(name)) {
+          properties += `    ${name}?: ${propertyType};\n`;
+        } else {
+          properties += `    ${name}: ${propertyType};\n`;
+        }
+      }
+
+      properties += "}";
+
+      return properties;
     default:
       return "";
   }
