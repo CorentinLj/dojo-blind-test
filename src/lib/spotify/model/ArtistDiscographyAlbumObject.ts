@@ -1,5 +1,5 @@
 import type { SimplifiedAlbumObject } from "./SimplifiedAlbumObject";
 
 export type ArtistDiscographyAlbumObject = (SimplifiedAlbumObject & {
-    album_group: string;
+    album_group: "album" | "single" | "compilation" | "appears_on";
 });

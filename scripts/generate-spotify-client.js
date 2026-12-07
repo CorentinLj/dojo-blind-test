@@ -72,6 +72,11 @@ function getGeneratedType(typeSchema, imports) {
     return `(${types.join(" | ")})`;
   }
 
+  if (typeSchema.enum) {
+    return typeSchema.enum
+      .map(value => JSON.stringify(value))
+      .join(" | ");
+  }
 
   const schemaType = typeSchema.type;
 
