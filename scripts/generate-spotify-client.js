@@ -68,7 +68,10 @@ function getGeneratedType(typeSchema, imports) {
     const types = typeSchema.oneOf.map(schema =>
       getGeneratedType(schema, imports)
     );
-  
+    
+    // Utiliser des paranthèses protège au cas-où on a un array
+    // Elles peuvent être inutiles mais ne changent pas le fonctionnement
+    // Pex : currently_playing?: (TrackObject | EpisodeObject);
     return `(${types.join(" | ")})`;
   }
 
